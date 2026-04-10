@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Feel Wellness Spa — Deep restorative healing inspired by North East Indian heritage rituals. Located in Gandhinagar, Gujarat." />
+  <title>Feel Wellness Spa — Sacred Rituals for the Modern Soul</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Tailwind Config -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-low":       "#1c1b1b",
+            "on-secondary":                "#32302b",
+            "surface-bright":              "#3a3939",
+            "on-tertiary-fixed-variant":   "#35437e",
+            "secondary-container":         "#494740",
+            "on-error-container":          "#ffdad6",
+            "outline":                     "#99907e",
+            "background":                  "#131313",
+            "tertiary-container":          "#9ba8eb",
+            "on-surface-variant":          "#d0c5b2",
+            "error-container":             "#93000a",
+            "on-tertiary":                 "#1e2b66",
+            "on-secondary-container":      "#b9b5ad",
+            "on-secondary-fixed-variant":  "#494740",
+            "tertiary":                    "#b9c4ff",
+            "on-primary-fixed-variant":    "#584400",
+            "on-background":               "#e5e2e1",
+            "on-tertiary-container":       "#2e3b77",
+            "primary-container":           "#c9a84c",
+            "tertiary-fixed":              "#dde1ff",
+            "inverse-primary":             "#755b00",
+            "surface-variant":             "#353534",
+            "on-primary-fixed":            "#241a00",
+            "error":                       "#ffb4ab",
+            "secondary":                   "#cac6be",
+            "outline-variant":             "#4d4637",
+            "surface":                     "#131313",
+            "surface-container-lowest":    "#0e0e0e",
+            "secondary-fixed-dim":         "#cac6be",
+            "on-primary":                  "#3d2e00",
+            "surface-tint":                "#e6c364",
+            "inverse-surface":             "#e5e2e1",
+            "surface-container-highest":   "#353534",
+            "inverse-on-surface":          "#313030",
+            "surface-container":           "#201f1f",
+            "tertiary-fixed-dim":          "#b9c3ff",
+            "on-surface":                  "#e5e2e1",
+            "secondary-fixed":             "#e7e2d9",
+            "surface-dim":                 "#131313",
+            "surface-container-high":      "#2a2a2a",
+            "on-error":                    "#690005",
+            "primary-fixed-dim":           "#e6c364",
+            "on-tertiary-fixed":           "#041451",
+            "on-secondary-fixed":          "#1d1c16",
+            "primary-fixed":               "#ffe08f",
+            "on-primary-container":        "#503d00",
+            "primary":                     "#e6c364",
+          },
+          borderRadius: {
+            DEFAULT: "0rem",
+            lg: "0rem",
+            xl: "0rem",
+            full: "9999px",
+          },
+          fontFamily: {
+            headline: ["Noto Serif"],
+            body:     ["Manrope"],
+            label:    ["Manrope"],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="bg-[#0e0e0e] text-on-surface overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+
+  <!-- ═══════════════════════════════════════════
+       SCROLL PROGRESS
+  ══════════════════════════════════════════════ -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════════════ -->
+  <nav class="nav fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-12 py-5 bg-surface/40 backdrop-blur-xl"
+       role="navigation" aria-label="Main navigation">
+
+    <!-- Wordmark -->
+    <a href="#" class="flex flex-col leading-none" aria-label="Feel Wellness Spa home">
+      <span class="text-xl font-serif tracking-[0.25rem] text-primary uppercase">Feel</span>
+      <span class="text-[0.55rem] tracking-[0.35rem] text-on-surface-variant/70 uppercase mt-0.5">Wellness Spa</span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-10" role="list">
+      <a href="#treatments" class="nav__link text-primary font-bold text-[0.7rem] tracking-[0.12rem] uppercase transition-colors duration-300" role="listitem">Treatments</a>
+      <a href="#sanctuary"  class="nav__link text-on-surface-variant hover:text-primary text-[0.7rem] tracking-[0.12rem] uppercase transition-colors duration-300" role="listitem">Sanctuary</a>
+      <a href="#rituals"    class="nav__link text-on-surface-variant hover:text-primary text-[0.7rem] tracking-[0.12rem] uppercase transition-colors duration-300" role="listitem">Rituals</a>
+      <a href="#membership" class="nav__link text-on-surface-variant hover:text-primary text-[0.7rem] tracking-[0.12rem] uppercase transition-colors duration-300" role="listitem">Membership</a>
+    </div>
+
+    <!-- Desktop CTA -->
+    <button class="btn-gold hidden md:block gold-gradient text-on-primary px-8 py-3 text-[0.7rem] tracking-[0.12rem] font-bold uppercase hover:scale-95 duration-200 transition-all"
+            aria-label="Reserve your experience">
+      RESERVE
+    </button>
+
+    <!-- Mobile hamburger -->
+    <button class="mobile-menu-toggle md:hidden flex flex-col gap-[5px] w-8 items-end"
+            aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="block h-[1px] bg-primary w-8 transition-all duration-300"></span>
+      <span class="block h-[1px] bg-primary w-5 transition-all duration-300"></span>
+      <span class="block h-[1px] bg-primary w-8 transition-all duration-300"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay fixed inset-0 z-40 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300
+              [&.is-open]:opacity-100 [&.is-open]:pointer-events-auto"></div>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu"
+       class="mobile-menu fixed top-0 right-0 h-full w-[280px] z-50 bg-surface-container-lowest
+              flex flex-col pt-24 px-8 pb-8
+              translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]
+              [&.is-open]:translate-x-0"
+       aria-label="Mobile navigation">
+    <nav class="flex flex-col gap-6">
+      <a href="#treatments" class="text-on-surface text-sm tracking-[0.2rem] uppercase border-b border-outline-variant pb-4">Treatments</a>
+      <a href="#sanctuary"  class="text-on-surface text-sm tracking-[0.2rem] uppercase border-b border-outline-variant pb-4">Sanctuary</a>
+      <a href="#rituals"    class="text-on-surface text-sm tracking-[0.2rem] uppercase border-b border-outline-variant pb-4">Rituals</a>
+      <a href="#membership" class="text-on-surface text-sm tracking-[0.2rem] uppercase border-b border-outline-variant pb-4">Membership</a>
+    </nav>
+    <button class="gold-gradient text-on-primary mt-auto px-8 py-4 text-xs tracking-[0.15rem] font-bold uppercase">
+      RESERVE
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════ -->
+  <header class="hero relative h-screen w-full flex items-center px-6 md:px-12 overflow-hidden"
+          role="banner" id="top">
+
+    <div class="max-w-4xl z-10 relative">
+
+      <!-- Eyebrow -->
+      <p class="hero-eyebrow eyebrow text-primary text-[0.7rem] tracking-[0.3rem] uppercase mb-8 font-semibold">
+        Heritage Rituals · Modern Sanctuary
+      </p>
+
+      <!-- Title -->
+      <h1 class="text-6xl md:text-8xl text-on-background leading-[1.05] mb-8 font-serif">
+        Restore.<br/>Renew.<br/>Revive.
+      </h1>
+
+      <!-- Subhead -->
+      <p class="hero-sub text-on-surface-variant text-lg md:text-xl font-light mb-10 max-w-lg leading-relaxed">
+        Enter a sanctuary where time dissolves into the shadows. A nocturnal experience designed for deep restorative healing inspired by heritage rituals.
+      </p>
+
+      <!-- CTA row -->
+      <div class="hero-cta flex flex-col sm:flex-row items-start sm:items-center gap-6">
+        <button class="btn-gold gold-gradient text-on-primary px-10 py-5 font-bold tracking-[0.2rem] uppercase hover:scale-95 transition-transform duration-300">
+          Book Your Experience
+        </button>
+        <a href="#treatments" class="text-on-surface-variant hover:text-primary transition-colors text-[0.7rem] tracking-[0.15rem] uppercase flex items-center gap-2">
+          <span class="material-symbols-outlined text-base">south</span>
+          Explore Rituals
+        </a>
+      </div>
+    </div>
+
+    <!-- Decorative rule -->
+    <div class="hero-rule absolute right-0 bottom-28 w-1/3 h-[1px] bg-primary/20 hidden md:block"></div>
+
+    <!-- Floating label -->
+    <div class="absolute bottom-8 right-6 md:right-12 hidden md:flex items-center gap-3">
+      <span class="text-on-surface-variant text-[0.6rem] tracking-[0.2rem] uppercase">Est. 2024</span>
+      <div class="w-6 h-[1px] bg-outline-variant"></div>
+      <span class="text-primary text-[0.6rem] tracking-[0.2rem] uppercase">Gandhinagar, Gujarat</span>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       STATS BAR
+  ══════════════════════════════════════════════ -->
+  <div class="stats-bar py-10 px-6 md:px-12 bg-surface-container-lowest" aria-label="Key statistics">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-0 md:divide-x divide-outline-variant">
+      <div class="text-center md:px-8" data-reveal data-delay="100">
+        <div class="text-4xl font-serif text-primary mb-1">
+          <span data-count="12" data-suffix="+">0+</span>
+        </div>
+        <p class="text-on-surface-variant text-[0.65rem] tracking-[0.15rem] uppercase">Heritage Rituals</p>
+      </div>
+      <div class="text-center md:px-8" data-reveal data-delay="200">
+        <div class="text-4xl font-serif text-primary mb-1">
+          <span data-count="98" data-suffix="%">0%</span>
+        </div>
+        <p class="text-on-surface-variant text-[0.65rem] tracking-[0.15rem] uppercase">Guest Satisfaction</p>
+      </div>
+      <div class="text-center md:px-8" data-reveal data-delay="300">
+        <div class="text-4xl font-serif text-primary mb-1">
+          <span data-count="500" data-suffix="+">0+</span>
+        </div>
+        <p class="text-on-surface-variant text-[0.65rem] tracking-[0.15rem] uppercase">Lives Restored</p>
+      </div>
+      <div class="text-center md:px-8" data-reveal data-delay="400">
+        <div class="text-4xl font-serif text-primary mb-1">
+          <span data-count="3" data-suffix=" hrs">0 hrs</span>
+        </div>
+        <p class="text-on-surface-variant text-[0.65rem] tracking-[0.15rem] uppercase">Avg. Session</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SERVICES
+  ══════════════════════════════════════════════ -->
+  <section class="py-32 px-6 md:px-12 bg-surface" id="treatments" aria-labelledby="services-heading">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+      <div class="max-w-2xl" data-reveal>
+        <span class="eyebrow text-primary text-[0.7rem] tracking-[0.25rem] uppercase mb-5 block font-semibold">
+          Curated Healing
+        </span>
+        <h2 id="services-heading" class="text-4xl md:text-5xl text-on-background leading-tight font-serif">
+          Sacred Rituals for<br/>the Modern Soul
+        </h2>
+      </div>
+      <div class="divider-gold w-0 mb-4 hidden md:block" style="max-width: 6rem;"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+
+      <!-- Service 1: Oil Therapy -->
+      <article class="service-card group cursor-pointer" data-reveal data-delay="100">
+        <div class="mb-8 overflow-hidden aspect-[4/5] bg-surface-container-low relative">
+          <img
+            src="https://lh3.googleusercontent.com/aida/ADBb0uiGLmY1uC8M69wG5ZlVhx12U4lVNFkVV4V5tLLITZr1utsitTJrjFPgQUjhC0FCr1RzzeB-CefHWhiL2N5byPb389BPuCvR6qRXFLCoV-losDtZWdhIczZgQH3Xl2iJdGk_H3vo0Nmn6beNgJa5M-ZfT5d-lA6BBlhMQqgUAByDbiJhPMXuheG40MeK17MVaSr_RCXYDSNKCrM7SuRK_KjRBJRrk3s01fT-Fxt-UZyG9vlmf_Fz4T5thVJXU2Tvriu8mLkwrnYh"
+            alt="Herbally medicated oil being poured for traditional massage"
+            class="service-card__img w-full h-full object-cover"
+            loading="lazy" />
+          <div class="service-card__overlay absolute inset-0 bg-black/25"></div>
+          <!-- Ritual number -->
+          <span class="absolute top-4 right-4 text-primary/40 font-serif text-xs tracking-[0.2rem]">01</span>
+        </div>
+        <div class="flex items-center gap-4 mb-3">
+          <span class="material-symbols-outlined text-primary text-2xl" aria-hidden="true">auto_awesome</span>
+          <h3 class="text-xl text-on-background font-serif">Oil Therapy</h3>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed mb-5 font-light text-sm">
+          Herbally medicated oils used in precision techniques designed to release deep-seated tension and realign the body's flow.
+        </p>
+        <div class="flex items-center justify-between">
+          <div class="service-card__line w-0 h-[1px] bg-primary transition-all duration-500"></div>
+          <span class="text-primary text-[0.65rem] tracking-[0.15rem] uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            Learn More →
+          </span>
+        </div>
+      </article>
+
+      <!-- Service 2: Stone Rituals -->
+      <article class="service-card group cursor-pointer md:mt-16" data-reveal data-delay="250">
+        <div class="mb-8 overflow-hidden aspect-[4/5] bg-surface-container-low relative">
+          <img
+            src="https://lh3.googleusercontent.com/aida/ADBb0uhjorfzwWvfN8Ki2VorOz9GX4ZxAgPz_v08RNdECCYSFQ4TQXE3f_40C7FCRRtt2qVzI3-_UBl7IG7GEALk8zuDlwLOil6tOMv3W4zdXqNGlvPp0FnppDxaFVj1-RPtl3VydxJPRj2BkZJfa-z3IdGFEWvnzrZpGYm_YatsbWt29bEZIPIOmutqNwYTNzLhO8ACR8VlAhiFsZGdq89Txay_Yb0QHfQCZNEXO75nDKpYbEmDG7xQmEo6pmO4lx_EznCG29YkM9U3nQ"
+            alt="Warm stones and orchids for stone ritual treatment"
+            class="service-card__img w-full h-full object-cover"
+            loading="lazy" />
+          <div class="service-card__overlay absolute inset-0 bg-black/25"></div>
+          <span class="absolute top-4 right-4 text-primary/40 font-serif text-xs tracking-[0.2rem]">02</span>
+        </div>
+        <div class="flex items-center gap-4 mb-3">
+          <span class="material-symbols-outlined text-primary text-2xl" aria-hidden="true">air</span>
+          <h3 class="text-xl text-on-background font-serif">Stone Rituals</h3>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed mb-5 font-light text-sm">
+          Custom-blended botanical essences combined with heated stones to transport the mind to a state of profound stillness.
+        </p>
+        <div class="flex items-center justify-between">
+          <div class="service-card__line w-0 h-[1px] bg-primary transition-all duration-500"></div>
+          <span class="text-primary text-[0.65rem] tracking-[0.15rem] uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            Learn More →
+          </span>
+        </div>
+      </article>
+
+      <!-- Service 3: Hydrotherapy -->
+      <article class="service-card group cursor-pointer md:mt-32" data-reveal data-delay="400">
+        <div class="mb-8 overflow-hidden aspect-[4/5] bg-surface-container-low relative">
+          <img
+            src="https://lh3.googleusercontent.com/aida/ADBb0uiGnwltIXcoZK3pa57-i65dN-8lIlio_l-eYw_I9o7rT3qTUSDS7ZIF0v0KZx6GCL6AzpBHX2ZLBW03hw2BdJ4frvYTxkFbUehAZp77whQHFEGoV59ltaDhJ0T9UgnmPt_eA6LrbBzoux5fTHAKtxJCO_9hm1sct-CZbpTFkypGkkEFmB-F3QQTTF6nvAogHDbJQeSGFYdDwHGlGaRU2Yb9GvliMlUbKG1SCoUracnIkp5b_FyiCuLMuK1z0GuxcbLer0iSUuyDTg"
+            alt="Traditional foot ritual bowl with heritage botanical healing"
+            class="service-card__img w-full h-full object-cover"
+            loading="lazy" />
+          <div class="service-card__overlay absolute inset-0 bg-black/25"></div>
+          <span class="absolute top-4 right-4 text-primary/40 font-serif text-xs tracking-[0.2rem]">03</span>
+        </div>
+        <div class="flex items-center gap-4 mb-3">
+          <span class="material-symbols-outlined text-primary text-2xl" aria-hidden="true">waves</span>
+          <h3 class="text-xl text-on-background font-serif">Hydrotherapy</h3>
+        </div>
+        <p class="text-on-surface-variant leading-relaxed mb-5 font-light text-sm">
+          Heritage immersion rituals utilizing native botanicals to stimulate circulation and metabolic renewal.
+        </p>
+        <div class="flex items-center justify-between">
+          <div class="service-card__line w-0 h-[1px] bg-primary transition-all duration-500"></div>
+          <span class="text-primary text-[0.65rem] tracking-[0.15rem] uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            Learn More →
+          </span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       MARQUEE — INGREDIENT SCROLL
+  ══════════════════════════════════════════════ -->
+  <div class="py-8 overflow-hidden bg-surface-container-lowest border-y border-outline-variant/20"
+       aria-hidden="true">
+    <div class="marquee-track">
+      <!-- Duplicate for seamless loop -->
+      <template id="marquee-items">
+        <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap">
+          <span class="text-primary/40 text-lg">·</span>
+          Vetiver Root
+        </span>
+        <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap">
+          <span class="text-primary/40 text-lg">·</span>
+          Assamese Ginger
+        </span>
+        <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap">
+          <span class="text-primary/40 text-lg">·</span>
+          Black Turmeric
+        </span>
+        <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap">
+          <span class="text-primary/40 text-lg">·</span>
+          Naga Pepper
+        </span>
+        <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap">
+          <span class="text-primary/40 text-lg">·</span>
+          Sacred Lotus
+        </span>
+        <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap">
+          <span class="text-primary/40 text-lg">·</span>
+          Wild Orchid
+        </span>
+        <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap">
+          <span class="text-primary/40 text-lg">·</span>
+          Bamboo Shoot Extract
+        </span>
+        <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap">
+          <span class="text-primary/40 text-lg">·</span>
+          Himalayan Salt
+        </span>
+      </template>
+      <!-- Filled by JS or duplicated inline for CSS-only fallback -->
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Vetiver Root</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Assamese Ginger</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Black Turmeric</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Naga Pepper</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Sacred Lotus</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Wild Orchid</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Bamboo Shoot Extract</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Himalayan Salt</span>
+      <!-- Duplicate set for seamless loop -->
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Vetiver Root</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Assamese Ginger</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Black Turmeric</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Naga Pepper</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Sacred Lotus</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Wild Orchid</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Bamboo Shoot Extract</span>
+      <span class="inline-flex items-center gap-6 px-8 text-on-surface-variant/40 text-[0.65rem] tracking-[0.25rem] uppercase whitespace-nowrap"><span class="text-primary/40 text-lg">·</span>Himalayan Salt</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PHILOSOPHY / ABOUT
+  ══════════════════════════════════════════════ -->
+  <section class="py-40 px-6 md:px-12 bg-surface-container-lowest text-center" id="sanctuary"
+           aria-labelledby="philosophy-heading">
+    <div class="max-w-3xl mx-auto">
+
+      <span class="material-symbols-outlined text-primary philosophy-icon mb-6 block text-4xl"
+            aria-hidden="true">flare</span>
+
+      <div class="divider-gold w-0 mx-auto mb-14" style="max-width: 4rem;"></div>
+
+      <blockquote class="text-4xl md:text-5xl text-on-background italic font-serif leading-[1.45] mb-10"
+                  data-reveal>
+        "We believe that true restoration occurs in the quiet spaces between heartbeats, where heritage meets modern sanctuary."
+      </blockquote>
+
+      <p class="text-on-surface-variant uppercase tracking-[0.25rem] text-xs" data-reveal data-delay="200">
+        Our Philosophy
+      </p>
+
+      <!-- Philosophy pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
+        <div class="text-left border-t border-outline-variant/30 pt-6" data-reveal data-delay="100">
+          <h4 class="text-on-background font-serif text-lg mb-3">Heritage</h4>
+          <p class="text-on-surface-variant font-light text-sm leading-relaxed">
+            Every treatment draws from centuries of North East Indian botanical wisdom, adapted for contemporary healing.
+          </p>
+        </div>
+        <div class="text-left border-t border-outline-variant/30 pt-6" data-reveal data-delay="250">
+          <h4 class="text-on-background font-serif text-lg mb-3">Intention</h4>
+          <p class="text-on-surface-variant font-light text-sm leading-relaxed">
+            Nothing at Nocturne is accidental. Each ingredient, each gesture, each space — crafted with singular purpose.
+          </p>
+        </div>
+        <div class="text-left border-t border-outline-variant/30 pt-6" data-reveal data-delay="400">
+          <h4 class="text-on-background font-serif text-lg mb-3">Stillness</h4>
+          <p class="text-on-surface-variant font-light text-sm leading-relaxed">
+            We create the conditions for the body to remember how to rest — a rare gift in the contemporary world.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════════════════════ -->
+  <section class="py-32 px-6 md:px-12 bg-surface overflow-hidden" id="rituals"
+           aria-labelledby="testimonials-heading">
+    <h2 class="sr-only" id="testimonials-heading">Guest Testimonials</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
+
+      <!-- Image -->
+      <div class="relative" data-reveal="left">
+        <div class="aspect-square bg-surface-container-high overflow-hidden relative">
+          <img
+            src="https://lh3.googleusercontent.com/aida/ADBb0uiGLmY1uC8M69wG5ZlVhx12U4lVNFkVV4V5tLLITZr1utsitTJrjFPgQUjhC0FCr1RzzeB-CefHWhiL2N5byPb389BPuCvR6qRXFLCoV-losDtZWdhIczZgQH3Xl2iJdGk_H3vo0Nmn6beNgJa5M-ZfT5d-lA6BBlhMQqgUAByDbiJhPMXuheG40MeK17MVaSr_RCXYDSNKCrM7SuRK_KjRBJRrk3s01fT-Fxt-UZyG9vlmf_Fz4T5thVJXU2Tvriu8mLkwrnYh"
+            alt="Guest experiencing the healing atmosphere of Nocturne Spa"
+            class="w-full h-full object-cover opacity-85"
+            loading="lazy" />
+          <div class="absolute inset-0 bg-black/25"></div>
+        </div>
+        <!-- Decorative glow -->
+        <div class="absolute -bottom-12 -right-12 w-64 h-64 bg-primary/5 -z-10 blur-3xl pointer-events-none"></div>
+        <!-- Corner accent -->
+        <div class="absolute -top-3 -left-3 w-16 h-16 border-t border-l border-primary/30"></div>
+        <div class="absolute -bottom-3 -right-3 w-16 h-16 border-b border-r border-primary/30"></div>
+      </div>
+
+      <!-- Quotes -->
+      <div class="space-y-14" data-reveal="right">
+
+        <figure class="relative">
+          <div class="testimonial-quote-mark" aria-hidden="true">"</div>
+          <blockquote class="text-2xl md:text-3xl text-on-background italic font-serif leading-relaxed relative z-10">
+            The heritage elements are vibrant and grounding. Every detail, from the medicated oils to the ritual baths, felt intentional and deeply healing.
+          </blockquote>
+          <figcaption class="mt-6 text-primary tracking-[0.12rem] uppercase text-xs font-bold">
+            — Eliza V., Membership Guest
+          </figcaption>
+        </figure>
+
+        <div class="w-full h-[1px] bg-outline-variant/30"></div>
+
+        <figure class="relative">
+          <div class="testimonial-quote-mark" aria-hidden="true">"</div>
+          <blockquote class="text-2xl md:text-3xl text-on-background italic font-serif leading-relaxed relative z-10">
+            A truly transformative experience rooted in North East Indian tradition. Feel Wellness is where ancient wisdom meets ultimate luxury.
+          </blockquote>
+          <figcaption class="mt-6 text-primary tracking-[0.12rem] uppercase text-xs font-bold">
+            — Marcus T., Ritual Seeker
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       GALLERY STRIP
+  ══════════════════════════════════════════════ -->
+  <section class="flex flex-wrap md:flex-nowrap" aria-label="Gallery" id="gallery">
+    <div class="gallery-item w-full md:w-1/4 h-[400px]">
+      <img
+        src="https://lh3.googleusercontent.com/aida/ADBb0uiGLmY1uC8M69wG5ZlVhx12U4lVNFkVV4V5tLLITZr1utsitTJrjFPgQUjhC0FCr1RzzeB-CefHWhiL2N5byPb389BPuCvR6qRXFLCoV-losDtZWdhIczZgQH3Xl2iJdGk_H3vo0Nmn6beNgJa5M-ZfT5d-lA6BBlhMQqgUAByDbiJhPMXuheG40MeK17MVaSr_RCXYDSNKCrM7SuRK_KjRBJRrk3s01fT-Fxt-UZyG9vlmf_Fz4T5thVJXU2Tvriu8mLkwrnYh"
+        alt="Traditional spa oil ritual close-up"
+        class="gallery-item__img w-full h-full object-cover"
+        loading="lazy" />
+      <div class="gallery-item__overlay"></div>
+    </div>
+    <div class="gallery-item w-full md:w-1/4 h-[400px]">
+      <img
+        src="https://lh3.googleusercontent.com/aida/ADBb0uiGnwltIXcoZK3pa57-i65dN-8lIlio_l-eYw_I9o7rT3qTUSDS7ZIF0v0KZx6GCL6AzpBHX2ZLBW03hw2BdJ4frvYTxkFbUehAZp77whQHFEGoV59ltaDhJ0T9UgnmPt_eA6LrbBzoux5fTHAKtxJCO_9hm1sct-CZbpTFkypGkkEFmB-F3QQTTF6nvAogHDbJQeSGFYdDwHGlGaRU2Yb9GvliMlUbKG1SCoUracnIkp5b_FyiCuLMuK1z0GuxcbLer0iSUuyDTg"
+        alt="Traditional foot soak with floating botanical petals"
+        class="gallery-item__img w-full h-full object-cover"
+        loading="lazy" />
+      <div class="gallery-item__overlay"></div>
+    </div>
+    <div class="gallery-item w-full md:w-1/4 h-[400px]">
+      <img
+        src="https://lh3.googleusercontent.com/aida/ADBb0uhjorfzwWvfN8Ki2VorOz9GX4ZxAgPz_v08RNdECCYSFQ4TQXE3f_40C7FCRRtt2qVzI3-_UBl7IG7GEALk8zuDlwLOil6tOMv3W4zdXqNGlvPp0FnppDxaFVj1-RPtl3VydxJPRj2BkZJfa-z3IdGFEWvnzrZpGYm_YatsbWt29bEZIPIOmutqNwYTNzLhO8ACR8VlAhiFsZGdq89Txay_Yb0QHfQCZNEXO75nDKpYbEmDG7xQmEo6pmO4lx_EznCG29YkM9U3nQ"
+        alt="Spa sanctuary with atmospheric steam and ritual stones"
+        class="gallery-item__img w-full h-full object-cover"
+        loading="lazy" />
+      <div class="gallery-item__overlay"></div>
+    </div>
+    <div class="gallery-item w-full md:w-1/4 h-[400px]">
+      <img
+        src="https://lh3.googleusercontent.com/aida/ADBb0uiGLmY1uC8M69wG5ZlVhx12U4lVNFkVV4V5tLLITZr1utsitTJrjFPgQUjhC0FCr1RzzeB-CefHWhiL2N5byPb389BPuCvR6qRXFLCoV-losDtZWdhIczZgQH3Xl2iJdGk_H3vo0Nmn6beNgJa5M-ZfT5d-lA6BBlhMQqgUAByDbiJhPMXuheG40MeK17MVaSr_RCXYDSNKCrM7SuRK_KjRBJRrk3s01fT-Fxt-UZyG9vlmf_Fz4T5thVJXU2Tvriu8mLkwrnYh"
+        alt="Heritage healing herbs and steam"
+        class="gallery-item__img w-full h-full object-cover"
+        loading="lazy" />
+      <div class="gallery-item__overlay"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       MEMBERSHIP CTA
+  ══════════════════════════════════════════════ -->
+  <section class="py-32 px-6 md:px-12 bg-surface-container" id="membership"
+           aria-labelledby="membership-heading">
+    <div class="max-w-4xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+
+        <div data-reveal>
+          <span class="eyebrow text-primary text-[0.7rem] tracking-[0.25rem] uppercase mb-5 block font-semibold">
+            Exclusive Access
+          </span>
+          <h2 id="membership-heading" class="text-4xl md:text-5xl font-serif text-on-background leading-tight mb-6">
+            Become a<br/>Member of the Night
+          </h2>
+          <p class="text-on-surface-variant font-light leading-relaxed mb-8 text-sm">
+            Membership at Nocturne grants you priority access to seasonal rituals, complimentary seasonal treatments, and a dedicated wellness concierge — your guide through the sanctuary year-round.
+          </p>
+          <button class="btn-gold gold-gradient text-on-primary px-10 py-4 font-bold tracking-[0.15rem] uppercase hover:scale-95 transition-transform duration-300 text-sm">
+            Enquire About Membership
+          </button>
+        </div>
+
+        <div class="membership-badge bg-surface-container-high p-8 md:p-10" data-reveal="right">
+          <ul class="space-y-6">
+            <li class="flex items-start gap-4 border-b border-outline-variant/20 pb-6">
+              <span class="material-symbols-outlined text-primary text-xl mt-0.5" aria-hidden="true">check_circle</span>
+              <div>
+                <p class="text-on-surface font-semibold text-sm mb-1">Priority Booking</p>
+                <p class="text-on-surface-variant font-light text-xs leading-relaxed">Reserve any ritual up to 6 weeks in advance, before public release.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4 border-b border-outline-variant/20 pb-6">
+              <span class="material-symbols-outlined text-primary text-xl mt-0.5" aria-hidden="true">check_circle</span>
+              <div>
+                <p class="text-on-surface font-semibold text-sm mb-1">Seasonal Gifting</p>
+                <p class="text-on-surface-variant font-light text-xs leading-relaxed">Curated botanical blends and ritual oils delivered at each solstice.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4 border-b border-outline-variant/20 pb-6">
+              <span class="material-symbols-outlined text-primary text-xl mt-0.5" aria-hidden="true">check_circle</span>
+              <div>
+                <p class="text-on-surface font-semibold text-sm mb-1">Wellness Concierge</p>
+                <p class="text-on-surface-variant font-light text-xs leading-relaxed">A dedicated advisor who tracks your healing journey across sessions.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="material-symbols-outlined text-primary text-xl mt-0.5" aria-hidden="true">check_circle</span>
+              <div>
+                <p class="text-on-surface font-semibold text-sm mb-1">After-Hours Access</p>
+                <p class="text-on-surface-variant font-light text-xs leading-relaxed">Private, candlelit sessions available exclusively for members, after dusk.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="w-full pt-20 pb-10 px-6 md:px-12 bg-[#0e0e0e] border-t border-outline-variant/20"
+          role="contentinfo">
+
+    <div class="max-w-5xl mx-auto flex flex-col items-center gap-10">
+
+      <!-- Wordmark -->
+      <div class="flex flex-col items-center leading-none gap-1">
+        <span class="text-3xl font-serif text-primary tracking-[0.3rem] uppercase">Feel</span>
+        <span class="text-[0.6rem] tracking-[0.4rem] text-on-surface-variant/60 uppercase">Wellness Spa</span>
+      </div>
+
+      <!-- Address -->
+      <address class="not-italic text-center text-on-surface-variant text-[0.7rem] tracking-[0.06rem] leading-relaxed">
+        148, Super Mall II, Above Gwalia Sweet, Opp. Sankalp Restaurant<br/>
+        Infocity, Gandhinagar, Gujarat — 382007
+      </address>
+
+      <!-- Nav links -->
+      <nav class="flex flex-wrap justify-center gap-8 md:gap-12" aria-label="Footer navigation">
+        <a href="#" class="footer-link text-on-surface-variant hover:text-primary transition-colors text-[0.65rem] tracking-[0.12rem] uppercase">Privacy</a>
+        <a href="#" class="footer-link text-on-surface-variant hover:text-primary transition-colors text-[0.65rem] tracking-[0.12rem] uppercase">Terms</a>
+        <a href="#gallery" class="footer-link text-on-surface-variant hover:text-primary transition-colors text-[0.65rem] tracking-[0.12rem] uppercase">Gallery</a>
+        <a href="https://wa.me/919099444567" target="_blank" rel="noopener noreferrer"
+           class="footer-link text-on-surface-variant hover:text-primary transition-colors text-[0.65rem] tracking-[0.12rem] uppercase">Contact</a>
+      </nav>
+
+      <div class="w-full h-[1px] bg-outline-variant/15"></div>
+
+      <!-- Bottom row -->
+      <div class="w-full flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="text-on-surface-variant text-[0.6rem] tracking-[0.1rem] uppercase">
+          © 2024 Feel Wellness Spa. All Rights Reserved.
+        </p>
+
+        <div class="flex items-center gap-2 text-on-surface-variant text-[0.6rem] tracking-[0.1rem] uppercase">
+          <span>Gandhinagar, Gujarat</span>
+          <div class="w-4 h-[1px] bg-outline-variant/60"></div>
+          <span class="text-primary">By Appointment Only</span>
+        </div>
+
+        <!-- Social icons -->
+        <div class="flex items-center gap-5" role="list" aria-label="Social links">
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/feelthewellness.in?igsh=MTY1M3pqczN4NHB3MA%3D%3D"
+             target="_blank" rel="noopener noreferrer"
+             class="social-icon" aria-label="Follow us on Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant hover:text-primary transition-colors">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+
+          <!-- YouTube -->
+          <a href="https://www.youtube.com/@feelthewellness1637"
+             target="_blank" rel="noopener noreferrer"
+             class="social-icon" aria-label="Watch us on YouTube">
+            <svg width="20" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant hover:text-primary transition-colors">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/feelthewellness.in?mibextid=qi2Omg"
+             target="_blank" rel="noopener noreferrer"
+             class="social-icon" aria-label="Follow us on Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-on-surface-variant hover:text-primary transition-colors">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/919099444567"
+             target="_blank" rel="noopener noreferrer"
+             class="social-icon" aria-label="Message us on WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-on-surface-variant hover:text-primary transition-colors">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+            </svg>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       WHATSAPP FLOATING BUTTON
+  ══════════════════════════════════════════════ -->
+  <a href="https://wa.me/919099444567"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="wa-btn fixed bottom-6 right-6 z-50 w-13 h-13 flex items-center justify-center bg-[#25D366]"
+     style="width: 52px; height: 52px;"
+     aria-label="Chat with us on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- JS -->
+  <script src="js/main.js" defer></script>
+
+</body>
+</html>

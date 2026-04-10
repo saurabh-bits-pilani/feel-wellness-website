@@ -1,0 +1,335 @@
+/* ============================================
+   FEEL WELLNESS SPA — Styles
+   Philosophy: Refined, intentional, never showy.
+   Subtle motion only: reveals, lifts, transitions.
+   ============================================ */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  --gold:          #e6c364;
+  --gold-dim:      #c9a84c;
+  --surface:       #131313;
+  --surface-low:   #0e0e0e;
+  --on-surface:    #e5e2e1;
+  --on-variant:    #d0c5b2;
+  --outline:       #4d4637;
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-std:      cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body { overflow-x: hidden; }
+
+::selection { background: #c9a84c; color: #1d1c16; }
+
+/* ---------- Grain Overlay (very subtle) ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.022;
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Hero: gentle page-load fade ---------- */
+.hero-eyebrow {
+  animation: fade-up 700ms var(--ease-out) 150ms both;
+}
+.hero h1 {
+  animation: fade-up 800ms var(--ease-out) 300ms both;
+}
+.hero-sub {
+  animation: fade-up 700ms var(--ease-out) 480ms both;
+}
+.hero-cta {
+  animation: fade-up 700ms var(--ease-out) 620ms both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Scroll Progress (2px, very subtle) ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--gold-dim), var(--gold));
+  z-index: 9998;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 60ms linear;
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  transition: background 400ms ease, backdrop-filter 400ms ease;
+}
+.nav.is-scrolled {
+  background: rgba(14, 14, 14, 0.88) !important;
+  backdrop-filter: blur(20px);
+}
+
+/* Nav link underline on hover */
+.nav__link {
+  position: relative;
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 300ms var(--ease-out);
+}
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  width: 100%;
+}
+
+/* ---------- Scroll Reveal — gentle ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms var(--ease-out),
+              transform 600ms var(--ease-out);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+[data-reveal="left"] {
+  transform: translateX(-24px);
+}
+[data-reveal="left"].is-visible {
+  transform: translateX(0);
+}
+[data-reveal="right"] {
+  transform: translateX(24px);
+}
+[data-reveal="right"].is-visible {
+  transform: translateX(0);
+}
+
+/* Stagger delays */
+[data-delay="100"] { transition-delay: 100ms; }
+[data-delay="200"] { transition-delay: 200ms; }
+[data-delay="300"] { transition-delay: 300ms; }
+[data-delay="400"] { transition-delay: 400ms; }
+[data-delay="500"] { transition-delay: 500ms; }
+
+/* ---------- Divider Line (animated width) ---------- */
+.divider-gold {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+  transition: width 1000ms var(--ease-out);
+}
+.divider-gold.is-visible {
+  width: 100%;
+}
+
+/* ---------- Service Cards — lift on hover ---------- */
+.service-card {
+  transition: transform 350ms var(--ease-std);
+}
+.service-card:hover {
+  transform: translateY(-6px);
+}
+
+.service-card__img {
+  transition: transform 600ms var(--ease-out);
+}
+.service-card:hover .service-card__img {
+  transform: scale(1.04);
+}
+
+.service-card__overlay {
+  transition: background 350ms ease;
+}
+.service-card:hover .service-card__overlay {
+  background: rgba(14, 14, 14, 0.05);
+}
+
+/* Underline reveal on hover */
+.service-card__line {
+  height: 1px;
+  background: var(--gold);
+  width: 0;
+  transition: width 500ms var(--ease-out);
+}
+.service-card:hover .service-card__line {
+  width: 100%;
+}
+
+/* "Learn More" label */
+.service-card__more {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.service-card:hover .service-card__more {
+  opacity: 1;
+}
+
+/* ---------- Eyebrow line ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.eyebrow::before {
+  content: "";
+  display: block;
+  width: 1.5rem;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.btn-gold:hover {
+  transform: scale(0.97);
+}
+.btn-gold:active {
+  transform: scale(0.94);
+}
+
+/* ---------- Philosophy Icon Pulse ---------- */
+.philosophy-icon {
+  animation: pulse-glow 5s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.7; }
+  50%       { opacity: 1; text-shadow: 0 0 28px rgba(230, 195, 100, 0.35); }
+}
+
+/* ---------- Testimonial quote mark ---------- */
+.testimonial-quote-mark {
+  font-family: "Noto Serif", serif;
+  font-size: 7rem;
+  line-height: 1;
+  color: rgba(230, 195, 100, 0.1);
+  position: absolute;
+  top: -2rem;
+  left: -0.75rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- Gallery Strip ---------- */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+}
+.gallery-item__img {
+  transition: transform 600ms var(--ease-out);
+  will-change: transform;
+}
+.gallery-item:hover .gallery-item__img {
+  transform: scale(1.05);
+}
+.gallery-item__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 14, 14, 0.28);
+  transition: background 350ms ease;
+}
+.gallery-item:hover .gallery-item__overlay {
+  background: rgba(14, 14, 14, 0.08);
+}
+
+/* ---------- Membership card ---------- */
+.membership-feature {
+  transition: background 250ms ease;
+}
+.membership-feature:hover {
+  background: rgba(230, 195, 100, 0.04);
+}
+
+/* ---------- Marquee ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ---------- Nav links ---------- */
+.footer-link {
+  position: relative;
+  transition: color 250ms ease;
+}
+.footer-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 280ms var(--ease-out);
+}
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* ---------- Social icon hover ---------- */
+.social-icon {
+  opacity: 0.55;
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+.social-icon:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* ---------- WhatsApp floating button ---------- */
+.wa-btn {
+  transition: transform 250ms ease, box-shadow 250ms ease;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.2);
+}
+.wa-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 28px rgba(37, 211, 102, 0.35);
+}
+.wa-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Stats bar ---------- */
+.stats-bar {
+  border-top: 1px solid rgba(77, 70, 55, 0.3);
+  border-bottom: 1px solid rgba(77, 70, 55, 0.3);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
